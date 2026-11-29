@@ -23,7 +23,7 @@
 
 /* ========== База ========== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-anchor: none; }
 #contacts, #cases { scroll-margin-top: 40px; }
 body {
   background: var(--bg);
@@ -67,7 +67,7 @@ picture > source { display: none; }
 /* ========== Обо мне ========== */
 .about { display: flex; flex-direction: column; gap: 44px; }
 .about__head { display: flex; flex-direction: column; align-items: flex-start; }
-.avatar { position: relative; width: 160px; height: 160px; overflow: hidden; border-radius: 16px; background: #333; }
+.avatar { position: relative; width: 160px; height: 160px; overflow: hidden; border-radius: 32px; background: #333; }
 .avatar img { position: absolute; width: 433.53%; height: 289.08%; left: -171.18%; top: -54.7%; max-width: none; }
 .about__name { margin-top: 32px; font-size: 64px; font-weight: 600; line-height: 77px; }
 .about__age { margin-top: 12px; font-size: 24px; font-weight: 500; line-height: 29px; color: var(--muted); }
@@ -82,7 +82,7 @@ picture > source { display: none; }
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
-  border-radius: 16px;
+  border-radius: 32px;
   overflow: hidden;
   background: var(--surface);
   font-size: 18px;
@@ -101,15 +101,25 @@ picture > source { display: none; }
 .acc__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 59px; text-align: left; }
 .acc:first-child .acc__toggle { height: 60px; }
 .acc__title { font-size: 48px; font-weight: 600; line-height: 58px; }
+/* Значок из двух полосок: при раскрытии поворачивается по часовой стрелке и из плюса становится минусом */
 .acc__icon { position: relative; width: 32px; height: 32px; flex-shrink: 0; }
-.acc__icon img { position: absolute; left: 1.667px; }
-.acc__plus { top: 2.333px; }
-.acc__minus { top: 3.333px; visibility: hidden; }
-.acc.is-open .acc__plus { visibility: hidden; }
-.acc.is-open .acc__minus { visibility: visible; }
-.acc__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility .35s; }
-.acc.is-open .acc__panel { grid-template-rows: 1fr; visibility: visible; }
-.acc__clip { min-height: 0; overflow: hidden; }
+.acc__icon::before, .acc__icon::after {
+  content: "";
+  position: absolute;
+  left: 1.667px;
+  top: 15.667px;
+  width: 28.667px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+  transition: transform .45s cubic-bezier(.33, 0, .2, 1);
+}
+.acc__icon::after { transform: rotate(90deg); }
+.acc.is-open .acc__icon::before, .acc.is-open .acc__icon::after { transform: rotate(180deg); }
+/* Высоту при открытии и закрытии анимирует script.js */
+.acc__panel { height: 0; overflow: hidden; visibility: hidden; }
+.acc.is-open .acc__panel { height: auto; visibility: visible; }
+.acc__clip { display: flow-root; }
 .acc__content { margin-top: 32px; }
 
 /* Навыки */
@@ -129,7 +139,7 @@ picture > source { display: none; }
 
 /* Достижения */
 .awards { display: flex; gap: 16px; }
-.award { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 390px; padding: 24px; border-radius: 16px; background: var(--surface); }
+.award { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 390px; padding: 24px; border-radius: 32px; background: var(--surface); }
 .award__main { display: flex; flex-direction: column; gap: 16px; }
 .award__photo { position: relative; height: 240px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .award__photo img { position: absolute; left: 0; top: -.01%; width: 100.69%; height: 100.02%; max-width: none; }
@@ -141,7 +151,7 @@ picture > source { display: none; }
 
 /* Опыт работы */
 .jobs { display: flex; flex-direction: column; gap: 24px; }
-.job { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px; border-radius: 16px; background: var(--surface); font-size: 18px; line-height: 28px; }
+.job { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px; border-radius: 32px; background: var(--surface); font-size: 18px; line-height: 28px; }
 .job .button { font-size: 16px; }
 .job__body { display: flex; flex-direction: column; gap: 16px; width: 100%; }
 .job__head { display: flex; align-items: center; gap: 16px; }
@@ -162,7 +172,7 @@ picture > source { display: none; }
 
 /* Образование */
 .study { display: flex; align-items: stretch; gap: 16px; }
-.study__card { display: flex; flex-direction: column; gap: 32px; padding: 24px; border-radius: 16px; background: var(--surface); }
+.study__card { display: flex; flex-direction: column; gap: 32px; padding: 24px; border-radius: 32px; background: var(--surface); }
 .study__card--main { width: 487px; min-height: 402px; }
 .study__card--extra { width: 297px; }
 .study__title { font-size: 24px; font-weight: 600; line-height: 29px; }
@@ -194,12 +204,12 @@ picture > source { display: none; }
 
 /* ========== Кейсы ========== */
 .cases__title { margin-top: 70px; font-size: 48px; font-weight: 600; line-height: 59px; }
-.cases__list { display: flex; flex-direction: column; gap: 48px; margin-top: 32px; }
+.cases__list { display: flex; flex-direction: column; gap: 32px; margin-top: 32px; }
 
-.case { display: flex; flex-direction: column; gap: 32px; padding: 20px; border-radius: 16px; background: var(--card); }
+.case { display: flex; flex-direction: column; gap: 32px; padding: 20px; border-radius: 32px; background: var(--card); }
 .case__top { display: flex; flex-direction: column; gap: 24px; }
 
-.cover { position: relative; height: 400px; overflow: hidden; border-radius: 24px; }
+.cover { position: relative; height: 400px; overflow: hidden; border-radius: 16px; }
 .cover::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--border); border-radius: inherit; pointer-events: none; }
 .cover > img { position: absolute; max-width: none; }
 
@@ -240,31 +250,34 @@ picture > source { display: none; }
 .table__task, .table__result { padding: 16px; border: 1px solid var(--border); }
 .table__task { width: 320px; flex-shrink: 0; margin-right: -1px; background: var(--info); font-weight: 600; }
 .table__result { flex: 1; min-width: 0; }
-.table__row:first-child .table__task { border-top-left-radius: 24px; }
-.table__row:first-child .table__result { border-top-right-radius: 24px; }
-.table__row:last-child .table__task { border-bottom-left-radius: 24px; }
-.table__row:last-child .table__result { border-bottom-right-radius: 24px; }
+.table__row:first-child .table__task { border-top-left-radius: 16px; }
+.table__row:first-child .table__result { border-top-right-radius: 16px; }
+.table__row:last-child .table__task { border-bottom-left-radius: 16px; }
+.table__row:last-child .table__result { border-bottom-right-radius: 16px; }
 .table-more { display: none; }
 
 .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .skills li { padding: 8px 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--tag); white-space: nowrap; }
 
 /* Четвёртая карточка (Walleto) отличается в макете */
-.case--walleto { padding: 24px; border-radius: 24px; }
+.case--walleto { padding: 24px; }
 .case--walleto .case__buttons { gap: 4px; }
 .case--walleto .table__task { background: var(--panel); }
 
 /* ========== Подвал ========== */
-.footer { width: 816px; margin: 0 auto; padding: 80px 0 160px; }
+.footer { width: 800px; margin: 0 auto; padding: 80px 0 161px; }
 .footer__card { position: relative; display: flex; justify-content: space-between; align-items: flex-start; overflow: hidden; padding: 24px; border-radius: 24px; background: var(--surface); }
 .footer picture { display: contents; }
-.footer__links { display: flex; gap: 40px; height: 55px; }
-.footer__col { display: flex; flex-direction: column; gap: 8px; }
+.footer__links { display: flex; gap: 40px; height: 54px; }
+.footer__col { display: flex; flex-direction: column; gap: 16px; }
+.footer__col:first-child { min-width: 145px; }
+.footer__col:nth-child(2) { width: 208px; }
 .footer__label { font-weight: 500; line-height: 21px; color: var(--muted); }
-.footer__row { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 28px; }
-.footer__sign { display: flex; flex-direction: column; align-items: flex-end; gap: 13px; font-weight: 500; line-height: 21px; }
+.footer__row { display: flex; align-items: center; gap: 8px; font-weight: 500; line-height: 19px; }
+/* на десктопе год стоит над подписью, на мобильном — под ней */
+.footer__sign { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 16px; font-weight: 500; line-height: 21px; }
 .footer__year { color: var(--muted); }
-.footer__doodle { position: absolute; left: 409px; top: 11px; pointer-events: none; }
+.footer__doodle { position: absolute; left: 408px; top: 10px; width: 132px; height: 132px; pointer-events: none; }
 
 /* ========== Мобильная версия по макету 390 px ========== */
 @media (max-width: 839px) {
@@ -275,11 +288,12 @@ picture > source { display: none; }
   .dock { bottom: calc(16px + env(safe-area-inset-bottom)); }
 
   .about { gap: 32px; padding: 0 16px; }
+  .info-card, .award { border-radius: 16px; }
   .about__name { margin-top: 28px; font-size: 44px; line-height: 52.8px; }
-  .about__body { flex-direction: column; gap: 24px; }
+  .about__body { flex-direction: column; gap: 32px; }
   .about__text, .aside { width: 100%; }
 
-  .sections { gap: 0; margin-top: 32px; }
+  .sections { gap: 0; margin-top: 44px; }
   .acc__toggle, .acc:first-child .acc__toggle { height: 110px; padding: 32px 16px; }
   .acc__title, .cases__title { font-size: 38px; line-height: 46px; }
   .acc__content { margin-top: 0; padding: 0 16px 32px; }
@@ -311,10 +325,11 @@ picture > source { display: none; }
   .study { flex-direction: column; gap: 24px; }
   .study__card { padding: 20px; }
   .study__card--main, .study__card--extra { width: 100%; min-height: 0; }
+  .study__college { margin-bottom: 0; }
 
-  .cases__title { margin-top: 0; padding: 32px 16px; }
-  .cases__list { gap: 24px; margin-top: 0; padding: 0 16px; }
-  .case, .case--walleto { padding: 20px; border-radius: 16px; }
+  .cases__title { margin-top: 0; padding: 44px 16px 32px; }
+  .cases__list { gap: 32px; margin-top: 0; padding: 0 16px; }
+  .case, .case--walleto { padding: 20px; }
   .cover { height: 350px; }
   .cover--upricing > img { width: 560px; height: auto; left: 24px; top: 56px; }
   .cover--carloson > img { width: auto; height: 130%; left: 50%; top: -10%; transform: translateX(-50%); }
@@ -332,21 +347,23 @@ picture > source { display: none; }
   .table__task { width: auto; margin: 0 0 -1px; }
   .table__result { color: var(--muted); font-weight: 500; }
   .table__row .table__task, .table__row .table__result { border-radius: 0; }
-  .table__row:first-child .table__task { border-radius: 24px 24px 0 0; }
-  .table__row:last-child .table__result { border-radius: 0 0 24px 24px; }
+  .table__row:first-child .table__task { border-radius: 16px 16px 0 0; }
+  .table__row:last-child .table__result { border-radius: 0 0 16px 16px; }
   /* Сначала видны две задачи, остальные открывает кнопка */
   .table-wrap:not(.is-expanded) .table__row:nth-child(n+3) { display: none; }
-  .table-wrap:not(.is-expanded) .table__row:nth-child(2) .table__result { border-radius: 0 0 24px 24px; }
+  .table-wrap:not(.is-expanded) .table__row:nth-child(2) .table__result { border-radius: 0 0 16px 16px; }
   .table-more { display: flex; }
   .skills li { white-space: normal; }
 
-  .footer { width: auto; padding: 64px 16px calc(112px + env(safe-area-inset-bottom)); }
+  .footer { width: auto; padding: 64px 16px calc(136px + env(safe-area-inset-bottom)); }
   .footer__card { flex-direction: column; align-items: stretch; gap: 44px; }
   .footer__links { flex-direction: column; gap: 24px; height: auto; }
-  .footer__col { gap: 6px; }
-  .footer__sign { align-items: center; gap: 6px; font-size: 14px; line-height: 28px; }
-  .footer__year { font-size: 16px; line-height: 21px; }
-  .footer__doodle { left: auto; right: -6px; top: -18px; }
+  .footer__col { gap: 8px; height: 55px; }
+  .footer__col:nth-child(2) { width: auto; }
+  .footer__row { font-size: 18px; line-height: 28px; }
+  .footer__sign { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 28px; }
+  .footer__year { font-size: 16px; line-height: 19px; }
+  .footer__doodle { left: auto; right: -6px; top: -18px; width: 176px; height: 176px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
