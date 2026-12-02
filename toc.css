@@ -1,0 +1,76 @@
+/* ========== Легенда слева от текста (широкий экран) ========== */
+.toc { position: fixed; top: 120px; left: calc(50% - 616px); width: 184px; max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: none; font-size: 15px; line-height: 20px; }
+.toc__list { position: relative; list-style: none; }
+.toc__list ol { list-style: none; }
+.toc__item + .toc__item { margin-top: 20px; }
+
+.toc__link { position: relative; display: block; padding: 2px 0 2px 28px; font-weight: 500; color: #8d8d8d; transition: color .15s ease; }
+/* точка раздела */
+.toc__link::before { content: ""; position: absolute; left: 3px; top: 7px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5a5a5a; background: #1b1b1b; transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.toc__item.is-done > .toc__link::before { border-color: #fefefe; background: #fefefe; }
+.toc__item.is-current > .toc__link { color: #fefefe; font-weight: 600; }
+.toc__item.is-current > .toc__link::before { border-color: #0058fb; background: #0058fb; box-shadow: 0 0 0 4px rgba(0, 88, 251, .25); }
+.toc__link:hover, .toc__subs a:hover { color: #fefefe; }
+.toc .toc__link { font-size: 16px; }
+
+/* подразделы раскрыты только у текущего раздела */
+.toc__subs { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.toc__subs > ol { min-height: 0; overflow: hidden; }
+.toc__item.is-current .toc__subs { grid-template-rows: 1fr; visibility: visible; }
+.toc__subs li:first-child { padding-top: 8px; }
+.toc__subs a { display: block; padding: 4px 0 4px 28px; font-size: 14px; line-height: 18px; color: #8d8d8d; transition: color .15s ease; }
+.toc__subs a.is-current { color: #fefefe; }
+
+/* линия прогресса за точками */
+.toc__track { position: absolute; left: 7px; width: 2px; background: #333; }
+.toc__track span { display: block; width: 100%; background: #fefefe; transition: height .15s linear; }
+
+/* ========== Узкий экран ========== */
+.tocbar, .tocsheet { display: none; }
+
+@media (max-width: 1259px) {
+  .toc { display: none; }
+
+  .tocbar { display: block; position: fixed; z-index: 20; top: 0; left: 0; right: 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  .tocbar.is-visible { opacity: 1; visibility: visible; transform: none; }
+  .tocbar__line { height: 3px; background: #333; }
+  .tocbar__line span { display: block; height: 100%; background: #0058fb; transform-origin: 0 50%; transform: scaleX(0); }
+  .tocbar__pill { display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); min-height: 44px; margin: calc(8px + env(safe-area-inset-top)) auto 0; padding: 0 16px; border: 1px solid #2f2f2f; border-radius: 100px; background: rgba(36, 36, 36, .96); font-size: 15px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .tocbar__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tocbar__count { flex-shrink: 0; font-weight: 500; color: #8d8d8d; }
+  .tocbar__pill svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .tocsheet[open] { display: flex; flex-direction: column; justify-content: flex-end; }
+  .tocsheet { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fefefe; }
+  .tocsheet::backdrop { background: rgba(0, 0, 0, .6); }
+  .tocsheet__body { width: 100%; max-width: 560px; max-height: 80%; margin: 0 auto; overflow-y: auto; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: #242424; animation: toc-up .25s cubic-bezier(.33, 0, .2, 1); }
+  .tocsheet__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 20px; font-weight: 600; }
+  .tocsheet__head button { width: 44px; height: 44px; margin-right: -10px; font-size: 18px; }
+
+  /* в списке снизу все подразделы видны сразу, пальцем попасть легко */
+  .tocsheet .toc__list { font-size: 17px; line-height: 22px; }
+  .tocsheet .toc__item + .toc__item { margin-top: 8px; }
+  .tocsheet .toc__link { padding-top: 10px; padding-bottom: 10px; }
+  .tocsheet .toc__link::before { top: 16px; }
+  .tocsheet .toc__subs { grid-template-rows: 1fr; visibility: visible; }
+  .tocsheet .toc__subs li:first-child { padding-top: 0; }
+  .tocsheet .toc__subs a { padding: 11px 0 11px 28px; font-size: 15px; line-height: 20px; }
+  .tocsheet .toc__item.is-current > .toc__link::before { background: #0058fb; }
+}
+@keyframes toc-up { from { transform: translateY(24px); opacity: 0; } }
+
+/* ========== Следующий кейс ========== */
+.next-case { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding: 24px 32px; border-radius: 32px; background: #202020; transition: background-color .15s ease; }
+/* баннер пока скрыт атрибутом hidden в разметке; чтобы вернуть — убрать атрибут */
+.next-case[hidden] { display: none; }
+.next-case:hover { background: #262626; }
+.next-case__label { display: block; font-size: 16px; line-height: 20px; color: #8d8d8d; }
+.next-case__title { display: block; margin-top: 4px; font-size: 32px; font-weight: 600; line-height: 38px; }
+.next-case__arrow { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: #0058fb; transition: background-color .15s ease, transform .15s ease; }
+.next-case:hover .next-case__arrow { background: #2c76ff; transform: translateX(4px); }
+.next-case__arrow img { width: 20px; height: 20px; transform: rotate(45deg); }
+@media (max-width: 839px) {
+  .next-case { margin-top: 32px; padding: 20px; }
+  .next-case__title { font-size: 28px; line-height: 33.6px; }
+  .next-case__arrow { width: 48px; height: 48px; }
+}

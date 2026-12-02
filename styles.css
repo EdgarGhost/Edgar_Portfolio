@@ -12,11 +12,11 @@
   --info: #262626;
   --muted: #8d8d8d;
   --tag: #272727;
-  --button: #2e2e2e;
+  --button: #0058fb;
   --active: #313131;
   --surface: #202020;
   --border: #2f2f2f;
-  --button-hover: #0058fb;
+  --button-hover: #2c76ff;
   --button-pressed: #2c76ff;
   --text: #fefefe;
 }
@@ -24,7 +24,7 @@
 /* ========== База ========== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-anchor: none; }
-#contacts, #cases { scroll-margin-top: 40px; }
+#contacts, #cases { scroll-margin-top: 118px; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -47,7 +47,7 @@ picture > source { display: none; }
 .dock {
   position: fixed;
   z-index: 10;
-  bottom: 32px;
+  top: 32px;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
@@ -233,11 +233,23 @@ picture > source { display: none; }
 .case__buttons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 18px; border-radius: 26px; font-weight: 500; line-height: 19px; white-space: nowrap; }
 /* Состояния кнопки: обычная, наведение, нажатие */
-.button--filled { background: var(--button); transition: background-color .15s ease; }
+.button--filled { background: var(--button); color: #fff; transition: background-color .15s ease, transform .15s ease; }
 @media (hover: hover) {
   .button--filled:hover { background: var(--button-hover); }
 }
-.button--filled:active { background: var(--button-pressed); }
+.button--filled:active { background: var(--button-pressed); transform: scale(.98); }
+/* «Посмотреть ещё» остаётся серой: это не главное действие */
+.button.table-more { background: #373737; }
+/* вторичное действие: на десктопе — подчёркнутый текст, на мобильном — кнопка с обводкой */
+.button--flow { text-decoration: underline; text-decoration-color: #6e6e6e; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color .15s ease, background-color .15s ease; }
+@media (hover: hover) {
+  .button.table-more:hover { background: #434343; }
+  .button--flow:hover { text-decoration-color: currentColor; }
+}
+.button.table-more:active { background: #434343; }
+.button--flow:active { opacity: .7; }
+/* кнопка недоступна, пока материал не готов */
+.button--flow.is-disabled { opacity: .2; pointer-events: none; cursor: default; }
 
 .case__details { display: flex; flex-direction: column; gap: 24px; }
 .block { display: flex; flex-direction: column; gap: 20px; }
@@ -285,7 +297,7 @@ picture > source { display: none; }
   .narrow { display: inline; }
   .page { width: auto; padding-top: 64px; }
   #contacts, #cases { scroll-margin-top: 16px; }
-  .dock { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .dock { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
 
   .about { gap: 32px; padding: 0 16px; }
   .info-card, .award { border-radius: 16px; }
@@ -338,7 +350,9 @@ picture > source { display: none; }
   .case__info { flex-direction: column; align-items: stretch; gap: 20px; }
   .case__about { width: 100%; }
   .case__buttons, .case--walleto .case__buttons { flex-direction: column; align-items: stretch; gap: 12px; }
-  .button--flow { border: 1px solid var(--border); }
+  .button--flow { border: 1px solid #6e6e6e; text-decoration: none; }
+  .button--flow:active { background: #2e2e2e; opacity: 1; }
+  .button--flow:hover { background: #2a2a2a; }
 
   .case__details { gap: 28px; }
   .block__title { line-height: 24px; }
@@ -358,12 +372,12 @@ picture > source { display: none; }
   .footer { width: auto; padding: 64px 16px calc(136px + env(safe-area-inset-bottom)); }
   .footer__card { flex-direction: column; align-items: stretch; gap: 44px; }
   .footer__links { flex-direction: column; gap: 24px; height: auto; }
-  .footer__col { gap: 8px; height: 55px; }
+  .footer__col { gap: 8px; height: 46px; }
   .footer__col:nth-child(2) { width: auto; }
-  .footer__row { font-size: 18px; line-height: 28px; }
-  .footer__sign { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 28px; }
-  .footer__year { font-size: 16px; line-height: 19px; }
-  .footer__doodle { left: auto; right: -6px; top: -18px; width: 176px; height: 176px; }
+  .footer__row { font-size: 16px; line-height: 19px; }
+  .footer__sign { position: relative; z-index: 1; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 16px; line-height: 19px; }
+  .footer__links { position: relative; z-index: 1; }
+  .footer__doodle { left: auto; right: -108px; top: -67px; width: 350px; height: 350px; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

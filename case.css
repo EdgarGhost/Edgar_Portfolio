@@ -5,16 +5,15 @@
 
 .cs-back { display: flex; align-items: center; gap: 8px; width: max-content; font-size: 16px; font-weight: 500; line-height: 19px; padding: 8px; opacity: .5; transition: opacity .15s ease; }
 .cs-back:hover, .cs-back:focus-visible { opacity: 1; }
-.cs-back--bottom { margin-top: 30px; }
+.cs-back--bottom { margin-top: 32px; }
 
-.cs-content { display: flex; flex-direction: column; gap: 64px; margin-top: 30px; }
+.cs-content { display: flex; flex-direction: column; gap: 64px; margin-top: 32px; }
 .cs-stack { display: flex; flex-direction: column; gap: 16px; }
-.cs-stack--28 { gap: 28px; }
 .cs-stack--32 { gap: 32px; }
-.cs-stack--42 { gap: 42px; }
 .cs-role-block { gap: 32px; }
-.cs-intro, .cs-intro__text, .cs-result { gap: 24px; }
-.cs-projects { display: flex; flex-direction: column; gap: 64px; }
+.cs-intro, .cs-intro__text { gap: 24px; }
+.cs-result { gap: 16px; }
+.cs-projects { display: flex; flex-direction: column; gap: 44px; }
 
 .cs-h2, .cs-h3, .cs-caption, .cs-flow { font-feature-settings: "locl" 0; }
 .cs-h2 { font-size: 48px; font-weight: 600; line-height: 57.6px; }
@@ -26,11 +25,9 @@
 .cs-role { width: 666px; }
 .cs-flow { font-size: 16px; font-weight: 600; line-height: 20px; }
 .cs-flow--bold { font-size: 18px; font-weight: 700; line-height: 29px; }
-.cs-flow--bold a { text-decoration: underline; }
+.cs-flow a { text-decoration: underline; }
 
 .cs-figure { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.cs-figure--20 { gap: 20px; }
-.cs-figure--24 { gap: 24px; }
 .cs-figure picture { display: contents; }
 .cs-shot { display: block; width: 800px; }
 .cs-shot--documents { height: auto; aspect-ratio: 800 / 578.947; }
@@ -42,6 +39,47 @@
 .cs-list li { position: relative; padding-left: 27px; }
 .cs-list li + li { margin-top: 8px; }
 .cs-list li::before { content: ""; position: absolute; left: 11px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* ---------- Кейсы Carloson и Bash Today ----------
+   Отступы макета: внутри блока 16, текст и картинка 32, между блоками 44, между разделами 64 */
+.cx { display: flex; flex-direction: column; }
+.g16 { gap: 16px; }
+.g24 { gap: 24px; }
+.g32 { gap: 32px; }
+.g44 { gap: 44px; }
+.cs-h4 { font-size: 24px; font-weight: 600; line-height: 29px; }
+/* колонка Carloson в макете шире на 8 px */
+.cs--808 { width: 808px; }
+/* несколько экранов под одной подписью идут через 20 */
+.cs-figure:has(.zoom + .zoom) { gap: 20px; }
+
+/* Раскрывающиеся разделы (Bash Today) */
+.cs-accs { display: flex; flex-direction: column; gap: 44px; }
+.acc--case .acc__toggle, .acc--case:first-child .acc__toggle { height: auto; min-height: 38px; gap: 24px; padding: 0; }
+.acc--case .acc__title { font-size: 32px; line-height: 38px; }
+.cs-acc { display: flex; flex-direction: column; gap: 44px; }
+.cs-acc--16 { padding-top: 16px; }
+.cs-acc--32 { padding-top: 32px; }
+/* между открытой первой частью и следующим заголовком — 64 */
+.acc--case:not(:last-child) .cs-acc { padding-bottom: 20px; }
+.cx-text p + p, .cx-text p + ul, .cx-text p + ol, .cx-text ul + p, .cx-text ol + p, .cx-text + .cx-text { margin-top: 16px; }
+.cx-ol { padding-left: 27px; }
+.cx-ol li + li { margin-top: 8px; }
+.cx-text a { text-decoration: underline; }
+.cx-text strong { font-weight: 600; }
+.cs-caption a { text-decoration: underline; }
+.cx-img { display: block; width: 100%; height: auto; object-fit: cover; }
+.cx-img--round { border-radius: 16px; }
+.cx-compare { display: grid; grid-template-columns: 400fr 392fr; align-items: start; gap: 16px; }
+.cx-compare .cs-flow { line-height: 22px; }
+.cx-compare figure { display: flex; flex-direction: column; gap: 8px; }
+.cx-table { width: 100%; border: 1px solid var(--border); border-radius: 16px; border-spacing: 0; overflow: hidden; table-layout: fixed; font-size: 16px; line-height: 24px; }
+.cx-table th, .cx-table td { padding: 16px; text-align: left; vertical-align: top; }
+.cx-table tr > :first-child { width: 180px; }
+.cx-table thead th, .cx-table thead td { background: #262626; font-weight: 600; }
+.cx-table tbody th { font-weight: 600; }
+.cx-table tbody th, .cx-table tbody td { border-top: 1px solid var(--border); }
+.cx-table tr > * + * { border-left: 1px solid var(--border); }
 
 .footer--case { padding-bottom: 165px; }
 
@@ -72,7 +110,6 @@
   /* верхняя ссылка на мобильном серая и без внутренних отступов */
   .cs-back { padding: 0; color: var(--muted); opacity: 1; }
   .cs-back:hover, .cs-back:focus-visible { color: var(--text); }
-  .cs h1.cs-h2 { font-weight: 500; }
   .cs-content { gap: 44px; margin-top: 32px; }
   .cs-h2 { font-size: 38px; line-height: 45.6px; }
   .cs-h3 { font-size: 28px; line-height: 33.6px; }
@@ -83,14 +120,28 @@
   .cs-projects > * + * + * { margin-top: -8px; }
   .cs-intro { gap: 28px; }
   .cs-intro__text { gap: 20px; }
-  .cs-stack--28, .cs-stack--32, .cs-stack--42, .cs-stack--42 .cs-stack { gap: 20px; }
+  .cs-stack--32, .cs-legal .cs-stack { gap: 20px; }
   .cs-content > .cs-stack--32 { gap: 32px; }
-  .cs-figure, .cs-figure--20, .cs-figure--24 { gap: 16px; }
+  .cs-figure { gap: 16px; }
   .cs-result { gap: 16px; }
   .cs-projects > .cs-result { margin-top: 0; }
   .cs-shot { width: 100%; height: auto; }
   .cs-caption { color: var(--muted); opacity: 1; }
   .cs-only-mobile { display: block; }
+  /* на мобильном те же уровни, что в Upricing: 16 / 20 / 32 / 44 */
+  .cs-figure:has(.zoom + .zoom) { gap: 16px; }
+  .g24, .g32 { gap: 20px; }
+  .g44, .cs-accs, .cs-acc { gap: 32px; }
+  .cs-content > .g44, .cs-content > * > .g44:first-child { gap: 32px; }
+  .cs-h4 { font-size: 22px; line-height: 27px; }
+  .acc--case .acc__toggle, .acc--case:first-child .acc__toggle { height: auto; padding: 0; gap: 16px; }
+  .acc--case .acc__title { font-size: 24px; line-height: 29px; }
+  .cs-acc--32 { padding-top: 20px; }
+  .acc--case:not(:last-child) .cs-acc { padding-bottom: 12px; }
+  .cx-compare { grid-template-columns: 1fr; gap: 24px; }
+  .cx-table { font-size: 13px; line-height: 18px; overflow-wrap: break-word; hyphens: auto; }
+  .cx-table th, .cx-table td { padding: 10px 8px; }
+  .cx-table tr > :first-child { width: 24%; }
   .cs-back--bottom { margin-top: 40px; color: var(--text); opacity: .5; }
   .cs-back--bottom:hover, .cs-back--bottom:focus-visible { opacity: 1; }
   .footer--case { padding-top: 78px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
