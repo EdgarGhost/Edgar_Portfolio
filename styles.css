@@ -301,6 +301,8 @@ picture > source { display: none; }
 
   .about { gap: 32px; padding: 0 16px; }
   .info-card, .award { border-radius: 16px; }
+  /* облачко в «Контактах» прижато к правому краю карточки, как в мобильном макете */
+  .doodle--contacts { left: auto; right: -22px; }
   .about__name { margin-top: 28px; font-size: 44px; line-height: 52.8px; }
   .about__body { flex-direction: column; gap: 32px; }
   .about__text, .aside { width: 100%; }

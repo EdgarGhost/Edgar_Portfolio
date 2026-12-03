@@ -4,7 +4,7 @@ document.querySelectorAll(".cs-back").forEach((link) => {
     if (!sessionStorage.getItem("returnTo")) return; // кейс открыли напрямую — идём к блоку «Кейсы»
     event.preventDefault();
     sessionStorage.setItem("restore", "1");
-    location.href = "index.html";
+    location.href = "./"; // корень сайта: в адресе не будет «index.html»
   });
 });
 
